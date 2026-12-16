@@ -5,11 +5,11 @@ A front-end implementation of the Figma assignment, built with React, TypeScript
 ## Run it
 
 ```bash
-npm install
-npm run dev
+pnpm install
+pnpm run dev
 ```
 
-Open http://localhost:5173. `npm run build` type-checks and builds for production.
+Open http://localhost:5173. `pnpm run build` type-checks and builds for production.
 
 ## Where to look
 
@@ -22,7 +22,7 @@ Open http://localhost:5173. `npm run build` type-checks and builds for productio
 | Existing account | `santosh@example.com` / `Passw0rd!` |
 | New account | any other email; the password needs 8+ characters with a letter, number and symbol |
 | Phone sign-in | any 10+ digit number, then any 6-digit code (`000000` shows the error state) |
-| Taken usernames | `admin`, `maya`, `creator` |
+| Taken usernames | `admin`, `support`, `creator` |
 | Profile photo | PNG or JPG under 5 MB |
 
 The bookings area starts at `/bookings`, with availability at `/bookings/availability`.

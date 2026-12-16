@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { useNavigate, useSearchParams } from 'react-router-dom'
-import { Icon } from '../Icon'
+import { Icon } from '../../components/Icon'
 import { Shell } from './Shell'
 
 export function Intro() {
@@ -25,7 +25,7 @@ export function Intro() {
           <div className="preview" aria-hidden="true">
             <div className="r">
               <span className="av">P</span>
-              <div><b>Priya Sharma</b><small>Video · 30 min · Thu 4:00 PM</small></div>
+              <div><b>Neha Verma</b><small>Video · 30 min · Thu 4:00 PM</small></div>
               <b>₹1,500</b>
             </div>
             <div className="btns"><span className="b line">Decline</span><span className="b dark">Accept</span></div>
@@ -63,7 +63,7 @@ export function Home() {
   return (
     <Shell>
       <div className="wrap home">
-        <h1>Good afternoon, Aanya</h1>
+        <h1>Good afternoon, Santosh</h1>
         <p>Here’s what’s happening with your page today.</p>
         <div className="skel4">{[0, 1, 2, 3].map((k) => <div key={k}><i /><i /></div>)}</div>
         <div className="skel2">{[0, 1].map((k) => <div key={k}><i /><i /><i /><i /><i /><i /></div>)}</div>
@@ -73,8 +73,8 @@ export function Home() {
           <span className="av">K</span>
           <div>
             <p className={`kicker ${live ? 'live dot' : ''}`}>{live ? 'LIVE NOW' : 'STARTS IN 10 MIN'}</p>
-            <b>{live ? 'Kabir is waiting — your call has started' : 'Your call with Kabir is coming up'}</b>
-            <small>Kabir Singh · Video · 30 min</small>
+            <b>{live ? 'Vikram is waiting — your call has started' : 'Your call with Vikram is coming up'}</b>
+            <small>Vikram Das · Video · 30 min</small>
             <div className="btns">
               <button className="b line" onClick={() => setOpen(false)}>{live ? 'Dismiss' : 'Remind me in 5 min'}</button>
               <button className={`b ${live ? 'danger' : 'dark'}`} onClick={() => navigate(`/bookings?demo=${live ? 'live' : 'join'}`)}>

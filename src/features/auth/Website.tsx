@@ -1,6 +1,6 @@
 import { useState, type CSSProperties, type ReactNode } from 'react'
 import { useLocation, useNavigate } from 'react-router-dom'
-import { Icon } from '../Icon'
+import { Icon } from '../../components/Icon'
 import './auth.css'
 
 const COLORS = [['Purple', '#592eff'], ['Charcoal', '#000100'], ['Orange', '#ff4d00'], ['Red', '#e9281f']]
@@ -125,7 +125,7 @@ export function Website() {
         <p className="lead">Preview and customize the look — you can always change this later.</p>
 
         <div className="browser" style={{ fontFamily: `'${font}', Geist, sans-serif` }}>
-          <SitePreview name="Maya Chen" username={state?.username ?? 'aanya'} photo={state?.photo} />
+          <SitePreview name="Santosh" username={state?.username ?? 'santosh'} photo={state?.photo} />
         </div>
 
         <section className="panel custom">

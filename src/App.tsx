@@ -1,13 +1,13 @@
 import { Link, Navigate, Route, Routes, useLocation } from 'react-router-dom'
-import { CheckInbox, CreatePassword, LogIn, ResetPassword } from './auth/Password'
-import { Profile } from './auth/Profile'
-import { SignIn } from './auth/SignIn'
-import { Verify } from './auth/Verify'
-import { Website } from './auth/Website'
-import { Availability } from './bookings/Availability'
-import { Calls } from './bookings/Calls'
-import { Home, Intro } from './bookings/Pages'
-import { SCREENS } from './screens'
+import { CheckInbox, CreatePassword, LogIn, ResetPassword } from './features/auth/Password'
+import { Profile } from './features/auth/Profile'
+import { SignIn } from './features/auth/SignIn'
+import { Verify } from './features/auth/Verify'
+import { Website } from './features/auth/Website'
+import { Availability } from './features/bookings/Availability'
+import { Calls } from './features/bookings/Calls'
+import { Home, Intro } from './features/bookings/Pages'
+import { SCREENS } from './data/screens'
 
 /** Reviewer aid: links to each Figma frame's state. */
 function ScreenIndex() {

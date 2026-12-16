@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { useNavigate, useSearchParams } from 'react-router-dom'
-import { Icon } from '../Icon'
+import { Icon } from '../../components/Icon'
 import { Overlay, Shell } from './Shell'
 
 type Range = [start: number, end: number] // minutes after midnight
@@ -102,7 +102,7 @@ function CopyPopover({ week, from, onClose, onCopy }: { week: Day[]; from: numbe
 }
 
 const BOOKED = [
-  { day: 21, name: 'Ananya Rao', when: 'Wed, Oct 21 · 6:00 PM · Voice' },
+  { day: 21, name: 'Sneha Nair', when: 'Wed, Oct 21 · 6:00 PM · Voice' },
   { day: 22, name: 'Mamaearth', when: 'Thu, Oct 22 · 2:00 PM · Video' },
 ]
 const WEEKDAY = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat']

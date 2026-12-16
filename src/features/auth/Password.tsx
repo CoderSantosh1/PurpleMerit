@@ -1,6 +1,6 @@
 import { useState, type FormEvent, type ReactNode } from 'react'
 import { useLocation, useNavigate, useSearchParams } from 'react-router-dom'
-import { Icon } from '../Icon'
+import { Icon } from '../../components/Icon'
 import { AuthLayout } from './AuthLayout'
 import { DEMO_PASSWORD, EXISTING_EMAIL, isStrongPassword, type Flow } from './mock'
 

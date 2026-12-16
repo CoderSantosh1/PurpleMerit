@@ -29,7 +29,7 @@ export const SCREENS: [flow: string, frame: string, url: string, figmaExport: st
   ['Bookings', 'C1 Calls', '/bookings', 'c1-calls-landing-fans'],
   ['Bookings', 'C23 Request details', '/bookings?demo=details', 'c23-calls-view-details-fan-request-side-panel'],
   ['Bookings', 'C36 Decline', '/bookings?demo=decline', 'c36-calls-decline-fan-modal'],
-  ['Bookings', 'C32 After decline', '/bookings?demo=declined', 'c32-calls-after-decline-priya-refunded'],
+  ['Bookings', 'C32 After decline', '/bookings?demo=declined', 'c32-calls-after-decline-neha-refunded'],
   ['Bookings', 'C48 Join window', '/bookings?demo=join', 'c48-calls-join-window-open-10-min-before'],
   ['Bookings', 'C49 More menu', '/bookings?demo=menu', 'c49-calls-upcoming-call-more-menu'],
   ['Bookings', 'C50 Call started', '/bookings?demo=live', 'c50-calls-call-has-started-join-now'],

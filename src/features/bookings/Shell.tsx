@@ -1,6 +1,6 @@
 import { useEffect, type ReactNode } from 'react'
 import { Link } from 'react-router-dom'
-import { Icon, type IconName } from '../Icon'
+import { Icon, type IconName } from '../../components/Icon'
 import './bookings.css'
 
 type Item = [label: string, icon: IconName, to: string, count?: number]
@@ -17,7 +17,7 @@ export function Shell({ children, plain, onNavigate }: { children: ReactNode; pl
         <div className="logo"><i />Creators.app</div>
         <h6 className="first">YOUR WEBSITE</h6>
         <Link to="/website" className="site-pill">
-          <span className="who">AK</span>creators.app/aanya<Icon name="CaretDown" size={11} />
+          <span className="who">S</span>creators.app/santosh<Icon name="CaretDown" size={11} />
         </Link>
         <nav aria-label="Main">
           {NAV.map(([heading, items]) => [

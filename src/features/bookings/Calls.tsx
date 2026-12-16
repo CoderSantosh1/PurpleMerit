@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Link, useNavigate, useSearchParams } from 'react-router-dom'
-import { Icon, type IconName } from '../Icon'
+import { Icon, type IconName } from '../../components/Icon'
 import { Overlay, Shell } from './Shell'
 
 interface Request {
@@ -8,14 +8,14 @@ interface Request {
   respond: string; when: string; clash?: boolean; quote: string; avatar: string
 }
 const REQUESTS: Request[] = [
-  { id: 'priya', name: 'Priya Sharma', handle: '@priya.wellness · First-time booking', kind: 'Video', length: '30 min', price: '₹1,500', respond: '22h', when: 'Thu, Oct 8 · 4:00 – 4:30 PM', clash: true, quote: '“Excited to chat about my wellness routine — first time booking!”', avatar: '/assets/avatar-0.png' },
-  { id: 'rohan', name: 'Rohan Mehta', handle: '@rohan.lifts · Booked 2 calls before', kind: 'Voice', length: '15 min', price: '₹800', respond: '40h', when: 'Fri, Oct 9 · 11:00 – 11:15 AM', quote: '“Quick fitness Q&A, following up on your last reel.”', avatar: '/assets/avatar-1.png' },
+  { id: 'neha', name: 'Neha Verma', handle: '@neha.wellness · First-time booking', kind: 'Video', length: '30 min', price: '₹1,500', respond: '22h', when: 'Thu, Oct 8 · 4:00 – 4:30 PM', clash: true, quote: '“Excited to chat about my wellness routine — first time booking!”', avatar: '/assets/avatar-0.png' },
+  { id: 'amit', name: 'Amit Joshi', handle: '@amit.lifts · Booked 2 calls before', kind: 'Voice', length: '15 min', price: '₹800', respond: '40h', when: 'Fri, Oct 9 · 11:00 – 11:15 AM', quote: '“Quick fitness Q&A, following up on your last reel.”', avatar: '/assets/avatar-1.png' },
 ]
 interface Call { id: string; day: string; date: string; name: string; meta: string; kind: 'Video' | 'Voice'; avatar: string }
 const UPCOMING: Call[] = [
-  { id: 'kabir', day: 'TODAY', date: '5', name: 'Kabir Singh', meta: '4:00 – 4:30 PM · Video · 30 min · ₹1,500', kind: 'Video', avatar: '/assets/avatar-2.png' },
-  { id: 'ananya', day: 'WED', date: '7', name: 'Ananya Rao', meta: '6:00 – 6:15 PM · Voice · 15 min · ₹800', kind: 'Voice', avatar: '/assets/avatar-3.png' },
-  { id: 'meera', day: 'SAT', date: '10', name: 'Meera Iyer', meta: '12:00 – 12:30 PM · Video · 30 min · ₹1,500', kind: 'Video', avatar: '/assets/avatar-4.png' },
+  { id: 'vikram', day: 'TODAY', date: '5', name: 'Vikram Das', meta: '4:00 – 4:30 PM · Video · 30 min · ₹1,500', kind: 'Video', avatar: '/assets/avatar-2.png' },
+  { id: 'sneha', day: 'WED', date: '7', name: 'Sneha Nair', meta: '6:00 – 6:15 PM · Voice · 15 min · ₹800', kind: 'Voice', avatar: '/assets/avatar-3.png' },
+  { id: 'pooja', day: 'SAT', date: '10', name: 'Pooja Menon', meta: '12:00 – 12:30 PM · Video · 30 min · ₹1,500', kind: 'Video', avatar: '/assets/avatar-4.png' },
 ]
 const REASONS = ['I’m not available then', 'Not something I offer', 'Fully booked this week', 'Other']
 const kindIcon = (k: string): IconName => (k === 'Video' ? 'VideoCamera' : 'Phone')
@@ -69,7 +69,7 @@ function Drawer({ r, onClose, onDecline, onAccept }: { r: Request; onClose: () =
         </div>
         <div className="message">
           <b>Message from {first}</b>
-          <p>{r.id === 'priya' ? '“Excited to chat about my wellness routine — first time booking! I’d love tips on building a morning habit.”' : r.quote}</p>
+          <p>{r.id === 'neha' ? '“Excited to chat about my wellness routine — first time booking! I’d love tips on building a morning habit.”' : r.quote}</p>
         </div>
         <footer>
           <button className="b lg danger-line" onClick={onDecline}>Decline</button>
@@ -108,7 +108,7 @@ function DeclineModal({ r, onClose, onConfirm }: { r: Request; onClose: () => vo
           <input type="checkbox" className="cb sm" checked={sendLink} onChange={(e) => setSendLink(e.target.checked)} />
           <span>Send my booking link so {first} can pick another time<small>They’ll see your open times for the next 30 days.</small></span>
         </label>
-        <div className="banner"><Icon name="Wallet" size={11} />{first} gets {r.id === 'priya' ? 'her' : 'their'} {r.price} back automatically. The slot opens up for others.</div>
+        <div className="banner"><Icon name="Wallet" size={11} />{first} gets {r.id === 'neha' ? 'her' : 'their'} {r.price} back automatically. The slot opens up for others.</div>
         <div className="end">
           <button className="b lg line" onClick={onClose}>Cancel</button>
           <button className="b lg danger" onClick={onConfirm}>Decline request</button>
@@ -128,7 +128,7 @@ export function Calls() {
   const [details, setDetails] = useState<Request | null>(demo === 'details' ? REQUESTS[0] : null)
   const [declining, setDeclining] = useState<Request | null>(demo === 'decline' ? REQUESTS[0] : null)
   const [declined, setDeclined] = useState<Request | null>(declinedDemo ? REQUESTS[0] : null)
-  const [toast, setToast] = useState(declinedDemo ? 'Request declined · Priya is refunded ₹1,500' : '')
+  const [toast, setToast] = useState(declinedDemo ? 'Request declined · Neha is refunded ₹1,500' : '')
   const [menu, setMenu] = useState('')
   const [audience, setAudience] = useState('Fans')
 
@@ -220,13 +220,13 @@ export function Calls() {
             <div className="sec-head">UPCOMING<span className="n">{upcoming.length}</span></div>
             <div className="box">
               {upcoming.map((c) => {
-                const next = c.id === 'kabir'
+                const next = c.id === 'vikram'
                 return (
                   <div className="up-row" key={c.id}>
                     <div className={`date ${next ? 'today' : ''}`}><small>{c.day}</small><b>{c.date}</b></div>
                     <div className="up-info">
                       <Avatar name={c.name} src={photos ? c.avatar : undefined} />
-                      <div><b>{c.name}</b>{(!photos || c.id !== 'meera') && <span><Icon name={kindIcon(c.kind)} />{c.meta}</span>}</div>
+                      <div><b>{c.name}</b>{(!photos || c.id !== 'pooja') && <span><Icon name={kindIcon(c.kind)} />{c.meta}</span>}</div>
                     </div>
                     {next && !joinable && <span className="status"><Icon name="Clock" size={9.8} />Starts in 2h 15m</span>}
                     {next && joinable && (
@@ -272,12 +272,12 @@ export function Calls() {
               </div>
               <div className="who-row">
                 <span className="av">K</span>
-                <div><b>Kabir Singh</b><small>Today · 4:00 PM · Video · 30 min</small></div>
+                <div><b>Vikram Das</b><small>Today · 4:00 PM · Video · 30 min</small></div>
               </div>
               {joinable
                 ? <button className={`b join ${live ? 'live' : ''}`}>{live ? 'Join now' : 'Join call'}</button>
                 : <button className="b">Opens at 3:50 PM</button>}
-              <p className="note">{live ? 'Kabir is waiting for you.' : joinable ? 'Check your camera and mic in the lobby before Kabir joins.' : 'You can join 10 minutes before the call.'}</p>
+              <p className="note">{live ? 'Vikram is waiting for you.' : joinable ? 'Check your camera and mic in the lobby before Vikram joins.' : 'You can join 10 minutes before the call.'}</p>
             </div>
             <div className="box ai">
               <Icon name="Sparkle" />

@@ -1,6 +1,6 @@
 import { useState, type FormEvent } from 'react'
 import { useNavigate, useSearchParams } from 'react-router-dom'
-import { Icon } from '../Icon'
+import { Icon } from '../../components/Icon'
 import { AuthLayout } from './AuthLayout'
 import { EXISTING_EMAIL, isEmail } from './mock'
 
@@ -10,7 +10,7 @@ export function SignIn({ mode }: { mode: 'email' | 'phone' }) {
   const phone = mode === 'phone'
   const [value, setValue] = useState(() => {
     if (demo === 'filled') return phone ? '+91 98765 43210' : EXISTING_EMAIL
-    return demo === 'error' ? 'aanya.kapoor' : ''
+    return demo === 'error' ? 'santosh' : ''
   })
   const [error, setError] = useState(demo === 'error')
   const ready = phone ? value.replace(/\D/g, '').length >= 10 : value.trim() !== ''

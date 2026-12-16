@@ -1,5 +1,5 @@
 // Front-end only: stands in for the auth API.
-export const EXISTING_EMAIL = 'aanya@example.com'
+export const EXISTING_EMAIL = 'santosh@example.com'
 export const DEMO_PASSWORD = 'Passw0rd!'
 export const WRONG_CODE = '000000'
 export const TAKEN_USERNAMES = ['admin', 'maya', 'creator']

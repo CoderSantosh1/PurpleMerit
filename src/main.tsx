@@ -15,7 +15,7 @@ import '@fontsource/manrope/600.css'
 import '@fontsource/figtree/400.css'
 import '@fontsource/dm-sans/400.css'
 import '@fontsource/urbanist/400.css'
-import './index.css'
+import './styles/index.css'
 import App from './App'
 
 createRoot(document.getElementById('root')!).render(

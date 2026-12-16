@@ -19,7 +19,7 @@ Open http://localhost:5173. `npm run build` type-checks and builds for productio
 
 | Step | Use |
 | --- | --- |
-| Existing account | `aanya@example.com` / `Passw0rd!` |
+| Existing account | `santosh@example.com` / `Passw0rd!` |
 | New account | any other email; the password needs 8+ characters with a letter, number and symbol |
 | Phone sign-in | any 10+ digit number, then any 6-digit code (`000000` shows the error state) |
 | Taken usernames | `admin`, `maya`, `creator` |
@@ -29,9 +29,11 @@ The bookings area starts at `/bookings`, with availability at `/bookings/availab
 
 ## Project layout
 
-- `src/auth/`: sign-in, password, OTP, profile and website preview screens
-- `src/bookings/`: calls, availability, intro and notification screens
-- `src/index.css`: colour and type tokens taken from the design
+- `src/features/auth/`: sign-in, password, OTP, profile and website preview screens
+- `src/features/bookings/`: calls, availability, intro and notification screens
+- `src/components/`: shared icon component
+- `src/data/`: list of screen states
+- `src/styles/index.css`: colour and type tokens taken from the design
 
 ## Assumptions and limits
 

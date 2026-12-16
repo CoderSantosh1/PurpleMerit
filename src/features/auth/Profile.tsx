@@ -1,6 +1,6 @@
 import { useRef, useState, type ChangeEvent, type FormEvent } from 'react'
 import { useNavigate, useSearchParams } from 'react-router-dom'
-import { Icon } from '../Icon'
+import { Icon } from '../../components/Icon'
 import { AuthLayout } from './AuthLayout'
 import { TAKEN_USERNAMES } from './mock'
 
@@ -13,9 +13,9 @@ export function Profile() {
   const demo = useSearchParams()[0].get('demo')
   const navigate = useNavigate()
   const seeded = demo !== null
-  const [first, setFirst] = useState(seeded ? 'Aanya' : '')
-  const [last, setLast] = useState(seeded ? 'Kapoor' : '')
-  const [username, setUsername] = useState(seeded ? 'aanya' : '')
+  const [first, setFirst] = useState(seeded ? 'Santosh' : '')
+  const [last, setLast] = useState('')
+  const [username, setUsername] = useState(seeded ? 'santosh' : '')
   const [photo, setPhoto] = useState(demo === 'photo' ? DEMO_PHOTO : '')
   const [fileError, setFileError] = useState(demo === 'file-error' ? TOO_LARGE : demo === 'no-photo' ? REQUIRED : '')
   const [crop, setCrop] = useState<Crop>(
@@ -24,7 +24,7 @@ export function Profile() {
   const [zoom, setZoom] = useState(27)
   const file = useRef<HTMLInputElement>(null)
 
-  const taken = TAKEN_USERNAMES.includes(username) || (demo === 'taken' && username === 'aanya')
+  const taken = TAKEN_USERNAMES.includes(username) || (demo === 'taken' && username === 'santosh')
 
   function pick(e: ChangeEvent<HTMLInputElement>) {
     const f = e.target.files?.[0]
@@ -45,7 +45,7 @@ export function Profile() {
   function submit(e: FormEvent) {
     e.preventDefault()
     if (!photo) return setFileError(REQUIRED)
-    navigate('/website', { state: { name: `${first} ${last}`, username, photo } })
+    navigate('/website', { state: { name: `${first} ${last}`.trim(), username, photo } })
   }
 
   const open = () => file.current?.click()
@@ -79,7 +79,7 @@ export function Profile() {
               <p className="msg" role="alert" style={{ marginTop: 6 }}><Icon name="Warning" size={12.2} />This username is already taken.</p>
               <div className="suggest">
                 <span>Try:</span>
-                {[`${username}.${(last || 'kapoor').toLowerCase()}`, `${username}_k`, `its${username}`].map((s) => (
+                {[`${username}.${(last || 'official').toLowerCase()}`, `${username}_s`, `its${username}`].map((s) => (
                   <button type="button" key={s} onClick={() => setUsername(s)}>{s}</button>
                 ))}
               </div>
@@ -89,7 +89,7 @@ export function Profile() {
         <p className="url-hint">creators.app/{username || 'username'}</p>
         {/* The "username taken" frame keeps Continue enabled, so only a file error disables it. */}
         <button className={`btn ${fileError ? 'muted' : ''} ${photo ? 'brand' : ''}`}
-          disabled={!first || !last || !username || !!fileError}>Continue</button>
+          disabled={!first || !username || !!fileError}>Continue</button>
       </form>
 
       {crop && (

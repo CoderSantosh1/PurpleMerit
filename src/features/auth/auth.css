@@ -78,7 +78,7 @@
 .profile label { display: flex; flex-direction: column; gap: 7px; font-size: 13px; font-weight: 500; line-height: 16px; color: var(--muted); }
 .profile .field input { font-weight: 400; }
 .url-hint { font-size: 12px; line-height: 15px; color: var(--placeholder); text-align: center; }
-.suggest { display: flex; align-items: center; gap: 8px; margin-top: 6px; font-size: 12px; color: #73737a; }
+.suggest { display: flex; align-items: center; gap: 8px; margin-top: 2px; font-size: 12px; color: #73737a; }
 .suggest button { height: 23px; padding: 0 10px; border-radius: 12px; background: #f2f2f5; font-size: 12px; color: #17171c; }
 .profile .btn { font-weight: 500; }
 .profile .btn.brand:not(:disabled) { background: var(--brand); }
@@ -105,16 +105,17 @@
 .site-inner > h1 { position: absolute; top: 40px; width: 100%; text-align: center; font-size: 30px; line-height: 36px; }
 .site-inner > .lead { position: absolute; top: 80px; width: 100%; text-align: center; font-size: 15px; color: var(--muted); line-height: 18px; }
 .panel { position: absolute; left: 871px; width: 512px; border: 1px solid var(--line); border-radius: 16px; box-shadow: 0 4px 16px rgba(0,0,0,.07); background: #fff; }
-.panel.custom { top: 144px; height: 574px; padding: 28px; }
+.panel.custom { top: 144px; height: 574px; padding: 20px 28px 28px; }
 .panel.custom h2 { font-size: 20px; line-height: 40px; }
 .panel.custom .p { font-size: 13px; color: var(--muted); line-height: 16px; margin-top: 16px; }
 .panel.custom .l { font-size: 13px; font-weight: 500; color: var(--muted); line-height: 16px; margin-top: 24px; }
+.panel.custom .swatches + .l { margin-top: 32px; }
 .swatches { display: flex; gap: 16px; margin-top: 12px; }
 .swatches button { width: 48px; display: flex; flex-direction: column; align-items: center; gap: 8px; font-size: 11px; color: var(--placeholder); }
 .swatches i { width: 48px; height: 48px; border-radius: 50%; border: 2px solid transparent; padding: 4px; }
 .swatches i::after { content: ''; display: block; width: 36px; height: 36px; border-radius: 50%; background: var(--c); }
 .swatches .on i { border-color: #17171c; }
-.fonts { display: flex; flex-direction: column; gap: 10px; margin-top: 12px; }
+.fonts { display: flex; flex-direction: column; gap: 10px; margin-top: 25px; }
 .fonts button { height: 45px; border: 1px solid var(--line); border-radius: 10px; background: var(--warm); display: flex; align-items: center; gap: 12px; padding: 0 14px; font-size: 13px; }
 .fonts button b { font-size: 18px; font-weight: 400; width: 22px; }
 .fonts button.on { border: 1.5px solid #17171c; }
@@ -128,3 +129,12 @@
 /* Children of .mock are placed with the Figma frame's own coordinates. */
 .mock { position: absolute; left: -49px; top: -140px; width: 1440px; height: 1168px; color: var(--text); }
 .mock > * { position: absolute; white-space: nowrap; }
+
+/* Spacing taken from the Figma frames */
+.swatches { margin-top: 21px; }
+.panel.custom .swatches + .l { margin-top: 23px; }
+.card.step > .forgot { margin-bottom: 3px; }
+.card.step.create .hint { margin-top: 4px; }
+/* The "email filled" frame sits lower than the other sign-in frames. */
+.auth > .card.signin.filled-frame { --rise: 255.5px; }
+.avatar-wrap:has(.replace) { margin-bottom: 4px; }

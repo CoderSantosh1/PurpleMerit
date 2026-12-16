@@ -32,8 +32,8 @@ export function Shell({ children, plain, onNavigate }: { children: ReactNode; pl
           ])}
         </nav>
         <div className="account">
-          <span className="who">KD</span>
-          <span><b>Karina Dang</b><small>karinadang.design@gmail.com</small></span>
+          <span className="who">S</span>
+          <span><b>Santosh</b><small>santosh@example.com</small></span>
           <span className="carets"><Icon name="CaretDown" size={11} /><Icon name="CaretDown" size={11} /></span>
         </div>
       </aside>

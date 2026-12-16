@@ -16,6 +16,8 @@ const DEFAULT_WEEK: Day[] = [
   { name: 'Saturday', on: true, ranges: [[h(11), h(14)]] },
   { name: 'Sunday', on: false, ranges: [] },
 ]
+const SAVED_WEEK: Day[] = DEFAULT_WEEK.map((d) =>
+  d.name === 'Wednesday' ? { ...d, ranges: [[h(10), h(14)]] } : d.name === 'Thursday' ? { ...d, ranges: [[h(11), h(13)]] } : d)
 /** The copy frames give some weekdays the same hours as Monday. */
 const sameAsMonday = (week: Day[], days: number[]) => week.map((d, i) => (days.includes(i) ? { ...d, ranges: week[0].ranges } : d))
 const RULES = { gap: '15 min', notice: '24 hours', horizon: '30 days ahead' }
@@ -189,7 +191,7 @@ export function Availability() {
   // The editing frames (C25–C27) use warm grey panels where the others use blue-grey.
   const warm = ['add-hours', 'copy', 'copy-same', 'away'].includes(demo)
 
-  const [week, setWeek] = useState(() => (demo === 'copy' ? sameAsMonday(DEFAULT_WEEK, [1]) : demo === 'copy-same' ? sameAsMonday(DEFAULT_WEEK, [1, 2, 3, 4]) : DEFAULT_WEEK))
+  const [week, setWeek] = useState(() => (demo === 'copy' ? sameAsMonday(DEFAULT_WEEK, [1]) : demo === 'copy-same' ? sameAsMonday(DEFAULT_WEEK, [1, 2, 3, 4]) : demo === 'saving' || demo === 'saved' ? SAVED_WEEK : DEFAULT_WEEK))
   const [zone, setZone] = useState('Asia/Kolkata (IST)')
   const [rules, setRules] = useState(RULES)
   const [away, setAway] = useState<Away[]>([{ month: 9, from: 15, to: 18, note: 'Travelling' }])
@@ -339,7 +341,7 @@ export function Availability() {
                 <section className="box side-card">
                   <h3>Barter collaborations</h3>
                   <p>Whether brands can offer you a product-exchange deal instead of a paid one — based on your Instagram follower count.</p>
-                  <p className="row dot" style={{ display: 'flex', gap: 9, alignItems: 'center', fontSize: 13, fontWeight: 600, color: 'var(--ink)', whiteSpace: 'nowrap' }}>Available to you — under 10,000 Instagram followers</p>
+                  <p className="row dot" style={{ display: 'flex', gap: 6, alignItems: 'center', fontSize: 12, fontWeight: 600, color: 'var(--ink)', whiteSpace: 'nowrap' }}>Available to you — under 10,000 Instagram followers</p>
                   <p style={{ fontSize: 12, color: 'var(--muted)', marginBottom: 0 }}>AI never takes a barter call, even if your AI agent is on. You’ll handle those yourself.</p>
                 </section>
               )}
@@ -348,10 +350,11 @@ export function Availability() {
         )}
       </div>
 
-      <div className="float">
+      {/* The "saved" frame shows the toast without the booking bar. */}
+      <div className="float" hidden={demo === 'saved'}>
         <Icon name="Globe" />
-        <div><small>Your booking page</small><b>creator.link/aisha</b></div>
-        <button className="b line" onClick={() => navigator.clipboard?.writeText('https://creator.link/aisha')}>Copy</button>
+        <div><small>Your booking page</small><b>creator.link/santosh</b></div>
+        <button className="b line" onClick={() => navigator.clipboard?.writeText('https://creator.link/santosh')}>Copy</button>
         <button className="b dark" onClick={() => guard('/website')}><Icon name="ArrowUpRight" />Open</button>
       </div>
 

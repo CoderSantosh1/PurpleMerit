@@ -52,7 +52,7 @@ export function Profile() {
 
   return (
     <AuthLayout className="profile">
-      <form className="card" onSubmit={submit}>
+      <form className="card" onSubmit={submit} style={crop && !crop.failed ? { visibility: 'hidden' } : undefined}>
         <h1>Complete your profile</h1>
         <p className="sub">This is how fans will see you.</p>
         <div className="avatar-wrap">

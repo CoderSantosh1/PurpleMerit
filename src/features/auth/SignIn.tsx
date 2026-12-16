@@ -25,7 +25,7 @@ export function SignIn({ mode }: { mode: 'email' | 'phone' }) {
 
   return (
     <AuthLayout blur="soft">
-      <div className={`card signin ${phone ? 'phone' : ''}`}>
+      <div className={`card signin ${phone ? 'phone' : ''} ${demo === 'filled' && !phone ? 'filled-frame' : ''}`}>
         <img className="brand-mark" src="/assets/checker.png" alt="" />
         <div className="welcome">
           <h1>Welcome to Creators.app</h1>

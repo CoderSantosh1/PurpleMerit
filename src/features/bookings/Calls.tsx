@@ -24,9 +24,9 @@ function Avatar({ name, src }: { name: string; src?: string }) {
   return src ? <img className="av" src={src} alt="" /> : <span className="av" aria-hidden="true">{name[0]}</span>
 }
 
-function Stats() {
+function Stats({ tight }: { tight?: boolean }) {
   return (
-    <div className="stats">
+    <div className={`stats ${tight ? 'tight' : ''}`}>
       {['Total live streams', 'Total video calls', 'Total audio calls', 'Total bookings'].map((label) => (
         <div className="stat" key={label}>
           <div className="top">
@@ -136,7 +136,7 @@ export function Calls() {
   const live = demo === 'live'
   // Each Figma frame shows a slightly different header; these flags pick the matching one.
   const fans = demo === 'details' || demo === 'decline'
-  const stats = !demo || joinable
+  const stats = !demo || joinable || declinedDemo
   const summary = declined !== null
   const photos = !demo
 
@@ -178,9 +178,9 @@ export function Calls() {
             {fans && <button className="b lg dark"><Icon name="Handshake" />Schedule a brand call</button>}
           </div>
         </header>
-        {stats && <Stats />}
+        {stats && <Stats tight={declinedDemo} />}
 
-        <div className={`cols ${fans ? 'close' : ''}`}>
+        <div className={`cols ${fans ? 'close' : ''}`} style={demo === 'decline' ? { marginTop: 28 } : demo === 'menu' ? { marginTop: 27 } : demo === 'declined' ? { marginTop: 18 } : undefined}>
           <section>
             <div className={`toolbar ${fans ? 'tall' : ''}`}>
               {fans && (
@@ -212,7 +212,7 @@ export function Calls() {
                 <div className="foot">
                   <button className="link" onClick={() => setDetails(r)}>View details<Icon name="CaretRight" /></button>
                   <button className="b line" onClick={() => setDeclining(r)}>Decline</button>
-                  <button className="b dark" onClick={() => accept(r)}>{declined && <Icon name="Check" />}Accept</button>
+                  <button className="b dark" onClick={() => accept(r)}>{(declined || fans) && <Icon name="Check" />}Accept</button>
                 </div>
               </article>
             ))}
@@ -289,8 +289,8 @@ export function Calls() {
                 <h3>Your booking link</h3>
                 <p>One link for everyone — bio, stories, emails, media kit. Fans and brands book from the same hours and tell us who they are when booking.</p>
                 <div className="url">
-                  <Icon name="LinkSimple" size={11} />creator.link/aisha
-                  <button className="b line" onClick={() => navigator.clipboard?.writeText('https://creator.link/aisha')}>Copy</button>
+                  <Icon name="LinkSimple" size={11} />creator.link/santosh
+                  <button className="b line" onClick={() => navigator.clipboard?.writeText('https://creator.link/santosh')}>Copy</button>
                 </div>
                 <Link to="/website">↗ Preview booking page</Link>
               </div>
